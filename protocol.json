@@ -1,0 +1,61 @@
+{
+  "stage": "P1 only; revision 8 DRAFT v3; EuroVoc 4.8",
+  "seed": 20261117,
+  "unit_sizes": [
+    64,
+    128,
+    256
+  ],
+  "budgets": [
+    2,
+    4,
+    8
+  ],
+  "primary_budget": 4,
+  "candidate_counts": [
+    50,
+    100,
+    200
+  ],
+  "candidate_variants": [
+    "max",
+    "mean"
+  ],
+  "candidate_count_tolerance": 0.02,
+  "unit_score_tolerance": 0.02,
+  "bootstrap_replicates": 2000,
+  "bootstrap_interval": 0.95,
+  "population": "All 982 P0 development documents eligible for any u at k=4. Never expand with short documents to reach a few thousand.",
+  "selection_population": "Intersection of E4 across 64/128/256 source-token windows: 226 documents. Same population for all reader/unit comparisons.",
+  "prediction_universe": "All 7201 benchmark descriptors, fixed without test annotations. This is a full-thesaurus evaluation, not a reproduction of a test-derived 4271-label restriction.",
+  "concept_text": "Unchanged prepared EuroVoc 4.8 English reader text: prefLabel, altLabel, definition, scopeNote, with field names. No graph or replacement expansion.",
+  "source_windows": "Frozen P0 bge WordPiece token spans, exactly u source tokens. Original-text character slices preserve case; partial-word boundaries are retained and flagged. Reader-specific token counts can differ.",
+  "model_shortlist": [
+    "BAAI/bge-base-en-v1.5",
+    "intfloat/e5-base-v2",
+    "sentence-transformers/all-mpnet-base-v2"
+  ],
+  "scorers": [
+    "S1 cosine",
+    "S2 BAAI/bge-reranker-base"
+  ],
+  "model_configuration_limit": 6,
+  "inference": "Frozen eval mode, normalized embeddings, float32 model parameters, no autocast or quantization, no training, no selector comparisons. Disable TF32 for reproducibility.",
+  "embedding_conventions": {
+    "bge": "CLS, no instruction on either side; symmetric concept matching",
+    "e5": "attention-mask mean; query: prefix on both sides for symmetric matching",
+    "mpnet": "attention-mask mean; no prefix; model maximum 384"
+  },
+  "candidate_selection_rule": "For each encoder/unit, choose max versus mean by all-gold candidate recall at 200 on common226; ties choose max. Choose smallest m within 0.02 absolute recall of m200 on common226. Publish all candidate variants/counts also on the unit's E4.",
+  "aggregation_selection_rule": "For each reader/unit, replace max by top2 mean only if both full and lead4 pooled-tail recall@5 differences have paired document-bootstrap 95% lower bounds above zero on common226; otherwise max. Never use a selector.",
+  "unit_exclusion_rule": "Within each encoder/scorer, drop units whose full-input pooled-tail recall@5 is more than 0.02 below that reader's best valid unit, using the chosen aggregator and common226. A unit with any overlength window for that reader is invalid.",
+  "reader_unit_selection_rule": "Among remaining encoder/scorer/unit combinations, maximize average of full-input and lead4 pooled-tail recall@5 on common226. Exact ties: higher all-gold candidate recall at200, then encoder shortlist order, S1 before S2, then unit128,64,256. Report all results; exploratory choice only.",
+  "ties": "Scores descending, then concept ID as lexicographic string ascending. Proxy ties: earliest window.",
+  "truncation": "Never truncate windows. Reject a reader/unit with any overlength window. Concept-only or pair-overflow truncation may shorten only the concept suffix and must be counted. Historical reference explicitly starts with first512 source tokens but uses the reader's available context; report realized input and truncation, so it is not silently called exactly512 content tokens.",
+  "gate1": "English preferred/alternative-label exact phrase matches after casefold and whitespace normalization with word boundaries; score by longest matched alias, then earliest window; no match remains unmatched. Embedding argmax over ALL gold concepts, including candidate misses. Beyond512 means window START >=512; also report overlap of boundary separately. Minority cluster has size strictly below median cluster size, k=4, kmeans random_state20261117,n_init10,Euclidean normalized vectors. Representative nearest centroid, tie earlier. Proxy localization, not gold passage evidence.",
+  "gate1_scope": "P1 reports headroom, minority-cluster and representative diagnostics for reference windows on dev. Selector gain/loss regression and selected-set duplication are P3 measurements and are not fabricated here.",
+  "metrics": "Gold misses from candidate list stay in denominators. Rank candidates jointly. Recall@5 micro over document-label positives, macro over observed labels; bands >50,1..50,0,1..5,1,pooled0..50. Paired bootstrap resamples documents, not instances. Low support <50 positives is flagged.",
+  "test_policy": "Only prepared eligible dev documents and training frequency counts are packaged. No source archive or test records on server.",
+  "end_state": "P1 choices and diagnostic report for review; not P2 lock and not authorization for P3/test experiments.",
+  "historical_S2_reference": "First512 source-token prefix, with complete concepts preserved; explicitly shorten the document prefix per concept to fit pair limit, reporting min/max/mean actual reader tokens and shortened-pair fraction. This reference is capacity-limited and not a strict512-content-token comparison."
+}
