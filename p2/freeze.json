@@ -1,0 +1,379 @@
+{
+  "record_id": "P2_rev8_v3_eurovoc48_full7201_2026-11-21",
+  "status": "FROZEN specification; commit plus LOCK.json identifies the locked version",
+  "created_utc": "2026-11-21T08:12:01.657138+00:00",
+  "authorization": "User: keep all 7,201 concepts, proceed with P2, update limitations and lock before P3",
+  "scope": "P2 only. No P3 predictions, selector tuning, test access or confirmatory experiment performed by this freeze.",
+  "governing_plan": {
+    "name": "Chunk_Selection_Plan_Paper1_rev8_DRAFT_v3_2026-11-13.md",
+    "sha256_raw": "62a5a60eb1ba2f627a220481bfa52749530e4863ebf895828bfaa3993a6d9f6a",
+    "authoritative_sections": [
+      "2b",
+      "2c",
+      "6.1",
+      "6.2",
+      "7"
+    ]
+  },
+  "p1_parent_commit": "41a444c805676fd6f006d8a62d2a7a8381ff0f05",
+  "p1_fingerprint": "65d101278fd330408ff631876057b5b632e73d617ffe2f52c9a2dfa2c78a6bee",
+  "selection": {
+    "rule": "Unchanged pre-result protocol.json; choose using common226 only, no selector results",
+    "choice": {
+      "encoder": "e5",
+      "unit": 64,
+      "scorer": "S2",
+      "aggregator": "max",
+      "R1": "max",
+      "m": 200,
+      "candidate_recall_at200": 0.4068471337579618,
+      "population": "common226",
+      "full_tail": 0.10736196319018405,
+      "lead4_tail": 0.1165644171779141,
+      "selection_score": 0.11196319018404907,
+      "unit_valid_by_score": true
+    },
+    "second_primary_reader": false,
+    "no_posthoc_reselection": "MPNet E4 advantage and higher candidate coverage disclosed; E5 remains primary"
+  },
+  "vocabulary": {
+    "size": 7201,
+    "train_seen_filter": false,
+    "dev_seen_filter": false,
+    "deprecated_filter": false,
+    "remap_replacements": false,
+    "source": "Original benchmark IDs and aligned EuroVoc 4.8 concept strings",
+    "benchmark_sha256_raw": "39623da705b20bde2f1a744449b1613a0ac539cb63fa6d5de65bf4f2faee82fd",
+    "train_frequencies_use": "Evaluation strata only; never an inference feature or candidate exclusion",
+    "counts": {
+      "train_seen": 4108,
+      "train_unseen": 3093,
+      "absent_train_and_dev": 3004,
+      "dev_train_unseen_concepts": 89,
+      "dev_train_unseen_occurrences": 96
+    }
+  },
+  "concept_text": {
+    "release": "EuroVoc 4.8, 20180621-0",
+    "fields": [
+      "prefLabel",
+      "altLabel",
+      "definition",
+      "scopeNote"
+    ],
+    "source": "inputs/concept_reader_text_en.jsonl",
+    "graph_expansion": false,
+    "label_only_replacement": false,
+    "normalization": "Preserve exactly the P1 prepared strings including field names and ordering"
+  },
+  "models": {
+    "encoder": {
+      "repo": "intfloat/e5-base-v2",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "pooling": "mean",
+      "prefix": "query: ",
+      "max_length": 512,
+      "license": "mit",
+      "metadata_hashes": {
+        "README.md": "127d92b493963c5e7f74fcad5190546e19e404e5ff5b5c0c606dbcda57ca530e",
+        "config.json": "01cc39aa39538a8179aa131c8a16adc03b506c92009f091502e4eb0c702f5f78",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "1_Pooling/config.json": "f586ab6c734af7b8d14d898bfa7faa886f23b46f86dd1730514309893af13d75"
+      }
+    },
+    "scorer": {
+      "repo": "BAAI/bge-reranker-base",
+      "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+      "pooling": "logits",
+      "prefix": "",
+      "max_length": 512,
+      "license": "mit",
+      "metadata_hashes": {
+        "README.md": "b4223c8c1e95538f8c79168afc501f8b2da06c63221f013b79b28af78b59366d",
+        "config.json": "289adf7ada1eb6b4afa7589a48a032d45a076cf2e46dcdb3b4cabc33be14f708",
+        "tokenizer.json": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+        "special_tokens_map.json": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535"
+      }
+    },
+    "embedding_convention": "Normalized masked-mean embeddings, query: prefix on chunks and concept text",
+    "inference": "Frozen float32, eval, no autocast or quantization, TF32 disabled",
+    "p1_packages": {
+      "torch": "2.9.1+cu126",
+      "transformers": "4.57.6",
+      "numpy": "2.2.6",
+      "tokenizers": "0.22.1",
+      "scikit-learn": "1.7.2",
+      "huggingface-hub": "0.36.2"
+    },
+    "selector_dependencies": {
+      "numpy": "2.2.6",
+      "scikit-learn": "1.7.2"
+    }
+  },
+  "windows": {
+    "source_tokenizer": "BAAI/bge-base-en-v1.5",
+    "source_tokenizer_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "unit": 64,
+    "counting": "Source content tokens, excluding special tokens",
+    "construction": "Frozen P0 spans and original-text slices; no overlap except final last-64-token window",
+    "partial_word_boundaries": "Preserved and flagged as in P1",
+    "reader_truncation": "No window truncation; selected u64 P1 pairs have zero concept shortening",
+    "native_tokens": "Report native chunk and concept tokens separately; source-token equality does not imply identical native pair length"
+  },
+  "candidates": {
+    "variant": "R1-max",
+    "m": 200,
+    "full_document": true,
+    "score": "Maximum normalized E5 chunk-concept dot product over all windows",
+    "ties": "Descending score, then lexicographic string concept ID ascending",
+    "reuse": "Exact saved max_200 candidate list from e5/u64_base.json for every selector and reference",
+    "gold_use": "None in candidate construction",
+    "R2": "Deferred; not part of P3"
+  },
+  "scoring": {
+    "pair_order": [
+      "window",
+      "concept text"
+    ],
+    "aggregator": "max raw cross-encoder logit",
+    "top_predictions": 5,
+    "ties": "Descending score, then lexicographic concept ID ascending",
+    "cache": "Use rows corresponding exactly to selected source windows from frozen e5/u64_s2 NPZ files",
+    "ordering": "Pass selected windows in document order",
+    "max_reason": "Top2 failed the required paired improvement for both full and lead4"
+  },
+  "budgets": {
+    "name": "Reranker-stage source-token budget",
+    "primary": {
+      "k": 4,
+      "source_tokens": 256
+    },
+    "secondary": [
+      {
+        "k": 2,
+        "source_tokens": 128
+      },
+      {
+        "k": 8,
+        "source_tokens": 512
+      }
+    ],
+    "baseline": "Lead-k at the SAME k; never use lead4 as the baseline for an eight-window gain",
+    "outside_budget": "Full-document embedding, full-vocabulary candidate construction and selector computation are counted in total cost"
+  },
+  "populations": {
+    "file": "populations.json",
+    "selection_common226": "P1 only; not the P3 primary population",
+    "eligibility": "n_windows >= 2*k and content_tokens >= max(2*k*64,1024); labels do not affect membership",
+    "counts": {
+      "E2": 982,
+      "E4": 982,
+      "E8": 982,
+      "C": 982
+    },
+    "primary": "E4 at k4",
+    "curves": "C intersection E2 E4 E8; same 982 docs here",
+    "secondary_tables": "Every budget on its own E_k; identical membership here",
+    "tail_positives": 1124,
+    "all_positives": 5339,
+    "zero_shot_positives": 31,
+    "test": "No test records opened, no test population enumerated at P2"
+  },
+  "selectors": {
+    "lead": {
+      "rule": "First k windows",
+      "tuning": 0
+    },
+    "random": {
+      "seeds": [
+        20261117,
+        20261118,
+        20261119,
+        20261120,
+        20261121
+      ],
+      "rng": "NumPy Generator(PCG64(SeedSequence([seed, int.from_bytes(SHA256(UTF8(document_id)).digest()[:8], little)])))",
+      "sampling": "One permutation of all window indices per document and seed; first k without replacement, then sort; reuse permutation across budgets",
+      "primary_summary": "Average hits per document across all five seeds, then sum over documents and divide by gold instances; never union predictions or select the best seed",
+      "macro_summary": "Average the five seed-specific label-macro recalls",
+      "uncertainty": "Paired document bootstrap against the per-document five-seed mean; hold seeds fixed, additionally report each seed and seed range",
+      "tuning": 0
+    },
+    "mmr": {
+      "lambda_grid": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "relevance": "Cosine of normalized chunk vector to arithmetic mean of all normalized document chunk vectors",
+      "objective": "lambda*relevance - (1-lambda)*max cosine to already selected chunks",
+      "empty_set_redundancy": 0,
+      "zero_mean_relevance": 0,
+      "ties": "Earlier source-window index"
+    },
+    "cluster": {
+      "kmeans": {
+        "n_clusters": "k (capped at floor(n_windows/2)); eligibility makes c=k",
+        "n_init": 10,
+        "random_state": 20261117,
+        "algorithm": "lloyd",
+        "init": "k-means++",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "geometry": "Euclidean on normalized E5 vectors"
+      },
+      "grid_in_tie_order": [
+        "centroid_euclidean",
+        "centroid_cosine",
+        "medoid_euclidean",
+        "medoid_cosine"
+      ],
+      "centroid": "Member nearest arithmetic cluster centroid by specified distance",
+      "medoid": "Member minimizing sum of specified distances to all members of the same cluster",
+      "cosine_distance": "1-cosine; zero centroid gives all members equal distance",
+      "ties": "Earlier window index",
+      "degenerate_clusters": "If fewer than k nonempty clusters, take their representatives and fill earliest unselected windows until exactly k; report every fallback",
+      "equivalent_configs": "Record duplicate selections, do not replace duplicates with new search configurations"
+    },
+    "candidate_informed": {
+      "grid_in_tie_order": [
+        [
+          10,
+          "uniform"
+        ],
+        [
+          10,
+          "reciprocal_log_rank"
+        ],
+        [
+          20,
+          "uniform"
+        ],
+        [
+          20,
+          "reciprocal_log_rank"
+        ],
+        [
+          50,
+          "uniform"
+        ],
+        [
+          50,
+          "reciprocal_log_rank"
+        ]
+      ],
+      "Q": "Top q candidates in frozen R1 ranking; no gold labels or frequencies",
+      "weights": "uniform=1; reciprocal_log_rank=1/log2(1+rank), rank starts at1",
+      "similarity": "(1+cosine(chunk,concept))/2; clip only numerical drift to [0,1]",
+      "objective": "Sum over Q of weight * maximum similarity from a selected chunk; empty-set coverage zero",
+      "selection": "Greedy marginal gain for k distinct windows; ties earlier index",
+      "interpretation": "Informed comparator, separate from label-blind clustering/MMR"
+    }
+  },
+  "tuning": {
+    "limit_per_family": 6,
+    "actual_grid_sizes": {
+      "mmr": 6,
+      "cluster": 4,
+      "candidate_informed": 6
+    },
+    "objective": "Highest pooled-tail micro R@5 at k4 on E4, with all gold in denominator",
+    "tie_break": "First configuration in listed grid order; use exact integer hit totals for deterministic selectors",
+    "reuse_across_budgets": "Choose once at k4 and use unchanged at k2 and k8",
+    "report": "All tried configurations and selected family winners, including the original centroid-Euclidean default",
+    "no_expansion": "No extra models, candidate counts, representations, seeds or selector settings to seek a win"
+  },
+  "metrics": {
+    "primary": "Micro recall@5 pooled tail (train count 0..50) on E4 at k4",
+    "numerator": "Gold document-concept pairs whose concept appears in global top5",
+    "denominator": "ALL gold document-concept pairs in the band; neither candidate filtering nor min(5,gold count)",
+    "secondary": "Same micro and label-macro recall@5 for all, >50,1..50,0,1..5,1 and pooled0..50; overlap explicitly labeled",
+    "low_support": "Flag bands below 50 gold positives; retain them with counts and uncertainty",
+    "no_sample_efficiency_claim": "Bands describe corpus counts, not model supervision"
+  },
+  "uncertainty": {
+    "replicates": 2000,
+    "seed": 20261117,
+    "rng": "NumPy default_rng, documents sorted lexicographically",
+    "resampling": "Sample N document indices with replacement; same indices for every paired method; fixed family winners, no retuning within replicates",
+    "interval": "Percentile 2.5 and97.5; skip replicate with zero band denominator; report valid replicate count",
+    "macro": "Recompute per-label recall on labels present in each resample, then average",
+    "comparisons": "Each chosen family versus same-k lead and five-seed random mean; pairwise family comparisons descriptive",
+    "selection_bias": "Exploratory, unadjusted for tuning/winner selection; no confirmatory significance claim",
+    "fixed_detectable_gain": null,
+    "power": "After P3 use paired per-document variance and delta-method ratio influence for an explicitly assumed target population; 80% power, two-sided5%, normal approximation. Do not assert a 1.5-point threshold or open test at P2/P3."
+  },
+  "diagnostics": {
+    "localization": "Reuse frozen P1 lexical and embedding proxies for all gold concepts including candidate misses; unmatched lexical instances remain unknown",
+    "retention": "For every selector report best-proxy window retention by band, including R1 argmax retention; for cluster selector also representative rank and embedding-similarity gap within the proxy-containing cluster",
+    "interpretation": "Lexical representative similarity gap uses embeddings; neither proxy is validated passage evidence",
+    "differential_effect": {
+      "unit": "Gold document-concept occurrence",
+      "outcome": "Hit(selector)-hit(lead-k), and separately hit(selector)-mean_random_hit",
+      "primary_model": "OLS difference on intercept, pooled-tail indicator, centered log1p(content_tokens), centered gold label count",
+      "secondary_model": "Replace tail indicator with mutually exclusive 1..50 and zero indicators, frequent reference",
+      "uncertainty": "Document bootstrap 2000 replicates seed20261117, refit each resample; report coefficients, intervals and rank-deficient/unsupported cases",
+      "scope": "Exploratory adjusted associations, not mechanism or causal effects"
+    },
+    "duplication": "Fraction of selected windows with cosine >0.95 to any other selected window of that document; report per selector/budget and mean over random seeds",
+    "duplication_trigger": "If any reported selector/budget exceeds10%, flag optional later redundancy analysis; do not expand P3 tuning automatically",
+    "literal_label_sanity": {
+      "status": "Predeclared descriptive diagnostic for later P3 execution; not run at P2",
+      "vocabulary": "All7201 prefLabel and altLabel values, no R1 restriction, no gold-based prefilter",
+      "match": "P1 normalization: casefold, collapse whitespace, escaped aliases with word-boundary lookarounds; within each existing u64 window only",
+      "score": "Longest matched normalized alias in characters; ties earliest matching window, then lexicographic concept ID",
+      "inputs": "All windows and lead2/lead4/lead8 windows separately",
+      "prediction": "Top5 matched concepts only; no padding when fewer than5 matches",
+      "report": "Same gold denominators and bands; match coverage; cannot catch aliases spanning a window boundary",
+      "use": "No tuning, no changes to reader or candidate selection, not an exact-set accuracy metric or guaranteed performance floor; not part of outcome A selector competition"
+    }
+  },
+  "cost": {
+    "predictive_reuse": "Reuse frozen embeddings and all-window scores after hash verification",
+    "report": [
+      "k*64 processed source tokens",
+      "mean unique source tokens",
+      "share selecting overlapping final pair",
+      "native reader tokens",
+      "k*200 reranker pairs",
+      "full-document candidate construction",
+      "shared embedding cost counted once",
+      "selector overhead",
+      "end-to-end wall time per document",
+      "peak memory"
+    ],
+    "timing_policy": "Cache replay time is not inference latency; measure all compared methods on same hardware with shared preprocessing attributed consistently before efficiency claims",
+    "historical": "Single-prefix first512 SOURCE tokens shortened per concept to reader capacity; explicit realized native lengths; never strict512-content-token baseline",
+    "references": "Full max is a reference, not oracle; lead8 is segmented first512-source-token reference"
+  },
+  "continuation": {
+    "A": "A chosen cluster/MMR/candidate-informed selector exceeds BOTH lead4 and random mean on primary metric, with both exploratory paired95% lower bounds >0; then consider confirmatory plan",
+    "B": "No outcome A, but credible frequency-band or representative-hit diagnostic pattern: bounded explanatory work only, no Gate3b selector experiment or method claim",
+    "C": "No outcome A and no meaningful diagnostic pattern: stop/reframe this selector study and report negative result",
+    "diagnostic_judgment": "B/C remains a reasoned P4 memo, not an invented fixed diagnostic threshold",
+    "negative_scope": "This frozen reader, vocabulary/candidate construction, corpus stratum and budgets; not a universal rejection of selection",
+    "test_policy": "No test access during P3; P4 determines which later test work is warranted"
+  },
+  "limitations": [
+    "E5 is protocol-selected, not proven superior. Common226 score lead over MPNet is0.46pp, pairedCI[-1.91,3.06]; MPNet has higher E4 point score.",
+    "E4 tail candidate hits: E5 396/1124, BGE490/1124, MPNet516/1124. E5 misses728 occurrences permanently under R1; conditional metrics cannot replace all-gold recall.",
+    "Full tail R@5 10.32%, lead4 10.59%, lead8 11.48%; full-lead4 CI spans zero. Lack of significance is not equivalence.",
+    "Historical prefix tail0.98% versus segmented lead8 11.48% does not establish later-evidence benefit; context shortening and scoring/aggregation differ.",
+    "Only64-token-window regime is tested in P3; larger-window S2 performance deteriorated, without establishing a general limitation of rerankers.",
+    "No demonstrated enrichment of rare concepts in small clusters under imperfect proxies; clustering may have other effects that remain untested.",
+    "Pooled-tail positive count1124; zero-shot31 and one-shot26 are low support. No zero-shot capability or sample-efficiency conclusion.",
+    "Full vocabulary retained, including3093 train-unseen concepts. Train labels define evaluation strata only; dev labels selected configuration. Frozen pretrained models are not ontology-only systems.",
+    "Only15% of7201 concepts have an English definition or scope note; graph relationships are not used by P1/P3.",
+    "Reranker budget does not bound full-document embedding/retrieval/selection work or total native tokens.",
+    "No fixed1.5pp detectable-effect threshold; uncertainty depends on paired selector outcomes.",
+    "MPNet second pipeline, train-seen filtering, label-only text, larger m and graph expansion are deferred, not silently authorized by the P1 six-configuration allowance."
+  ],
+  "amendments": "Never silently overwrite this record or LOCK.json. Any later change requires a dated reason, affected hashes, disclosure of results already seen and a new commit; preserve the original freeze."
+}

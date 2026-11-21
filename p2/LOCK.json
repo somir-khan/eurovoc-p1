@@ -1,0 +1,24 @@
+{
+  "record_id": "P2_rev8_v3_eurovoc48_full7201_2026-11-21",
+  "hash_convention": "SHA256; P2 and tracked P1 text normalize CRLF to LF; inputs and external artifacts use raw bytes",
+  "p2_files_sha256_lf": {
+    "freeze.json": "015fc839ba12cc243b3ade87b2e9392dd1cb83dfa1834d5959225b58513185d7",
+    "FREEZE.md": "f81bf2d6a996e9732b3e153cee941b1e7aed2e263ee7f30799a9d81af26502b9",
+    "input_manifest.json": "3534c5d95215a4a1593f47698293d3659f5b82c459985325db424d12347f64de",
+    "p1_artifact_manifest.json": "bf94c8cc8a75ef823a4076d1f6adc3db963872627c47586a4ce372aa24a40a90",
+    "p1_evidence.json": "a6396b8c1ccd8e84134f91ea9c58f347b1af7f8666bc0a7693577fe7c6b1b236",
+    "populations.json": "6b1587be9bab7f21ffdebb181eecd10ee90d6cdfddaced0bdf55ac826179f56e",
+    "verify_freeze.py": "e642d17fbdf70a99dcdf1c796be187f781544e454119555b0d52aedfd6f51296"
+  },
+  "p1_repo_files_sha256_lf": {
+    "protocol.json": "cebcd84dbd25c3029994da39d670d64743b6f9cc9aca7a61c75d293e64902ce5",
+    "models.lock.json": "0570a1721f8acc0e21eb3fd60dca78addccf25acbb510725316dec0f34a398a8",
+    "p1lib.py": "dca17f67d938c03cc558ca147b7f9b7ee3eb523dc818ca7c78c36314a8dd0c37",
+    "model_runtime.py": "4d894eb12f3a1c8aa47016c8c62568eff54b16f061f483bc186c5b0e40efa09e",
+    "run_p1.py": "0668f1eb6cc78fbfeab3ed2218d6d0cacd73842fee174e0aa8e462c7f1190c41",
+    "collect_results.py": "384b2d1435f00330a13be7709e1c9e85911e00233db7443f7e7d3ff52ba927ee",
+    "preflight.py": "cb67499378383d3ba3258257d3cecb7e9d56cd736a3fe33f748ee3eda56f2190",
+    "requirements.txt": "1132c2af8db8923f5c2ab8a511e10a53778ae734503d367961da2d173f4676e3"
+  },
+  "input_bundle_manifest_sha256_raw": "1343f9089e8e1c8107d0d915bdaf9a9f3d89fe1aae264d03236b94f6f8d7fd60"
+}

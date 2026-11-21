@@ -2,6 +2,8 @@
 
 This package runs P1 from revision 8 DRAFT v3 using the aligned historical EuroVoc 4.8 resource. It compares the three named encoders and two scorer types, with 64, 128 and 256 source-token windows. It does not run selector experiments, train models, open test annotations, or lock P2.
 
+The completed P1 results now have a separate [P2 freeze record](p2/FREEZE.md), with the full 7,201-concept vocabulary retained. Its settings, limitations, population IDs and artifact hashes are fixed in `p2/freeze.json` and `p2/LOCK.json`. The P1 commands above remain unchanged; P3 has not been implemented or run by the freeze. Before any P3 work, run `python p2/verify_freeze.py --results-root PATH_TO_P1_RESULTS` to verify the record, inputs and cached results.
+
 The GPU scripts follow your supplied `run_frozen_replication_c4_a100.sh`: `gpu2`, `loni_driftaudit`, one A100, 13 CPUs, 96 GB, eight hours. Three array tasks run serially (`%1`), one per encoder. Each task evaluates S1 and S2; S2 is the same pinned BGE reranker with that encoder's candidates.
 
 ## Files to transfer
