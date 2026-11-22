@@ -1,0 +1,25 @@
+{
+  "record_id": "P4_rev8_v3_centrality_2026-11-21",
+  "hash_convention": "SHA256 of UTF-8 tracked file bytes with CRLF normalized to LF",
+  "scope": "P4 decision and design only; not a test authorization or complete execution manifest",
+  "p4_files_sha256_lf": {
+    "DECISION.md": "be08beb32436f0ffe89586a33ddd0790e1f19c81ac016af2a67806cf6d95390e",
+    "CONFIRMATORY_PLAN.md": "7f17045f9b0c5ce73f608e0eb8257732cc14b2c3e80411beb6856bf0dbea17fe",
+    "plan.json": "fa8ff444aee5be2bf067f20935944e0035406c1ab4879fb0d88c9cd89ad66343",
+    "evidence.json": "56bde6822f78b8974d9cf201f922515eeba5298a4ae4e4f800b84acff0b3c6fe",
+    "verify_lock.py": "36d150144cd5ad71cb072de0b6a02c682b2e2393a0d1bea842c404114c53ca5a"
+  },
+  "inherited": {
+    "p2_lock_sha256_lf": "1d700833aeb4aefe4b0cdf6ec573729846f3f9955fc74c98768513f121eed3ae",
+    "p3_fingerprint": "ece4fbebe1205d6c7864738d8e7c5fb2b7838ada334fe6130aa3d2a7e7eeae9a",
+    "p3_code_sha256_lf": {
+      "run_p3.py": "9cda176cead7422864975d530206f29939ab87bb487d4fcb8817552cd61e8361",
+      "p3_core.py": "0ab07319657a7e5e035e16a88842007c40a88a566bb8a13d463ec082555be045",
+      "p3_stats.py": "181e111d7bc11da580d2855d1a9ee1e0944c0271aeddca6c8b558552991bbbe1",
+      "p3_report.py": "d857ab5392d9c910f885df19515e3542232f1d3a975067cbec125368a1063445",
+      "profile_p3.py": "84528d03c50f54373151b4803693ee2f5b8c2d9ea065b8c3c6c51998c46fe2a8",
+      "run_p3_a100.sh": "42aa070e19978f9c363a469ef6ac86901e7338a8c7621cc5a28d89b17af2e0e4",
+      "run_p3_smoke_a100.sh": "f72d0dc737e1ce3eca41f0af5fa78289a1e8e0bdeda485f867224a16b05f68d7"
+    }
+  }
+}

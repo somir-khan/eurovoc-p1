@@ -1,0 +1,232 @@
+{
+  "record_id": "P4_rev8_v3_centrality_2026-11-21",
+  "status": "DESIGN_FINALIZED_PRE_TEST; execution preparation incomplete",
+  "outcome": "A",
+  "winner": "mmr:1",
+  "winner_name": "document centrality",
+  "governing_plan": {
+    "name": "Chunk_Selection_Plan_Paper1_rev8_DRAFT_v3_2026-11-13.md",
+    "sha256_raw": "62a5a60eb1ba2f627a220481bfa52749530e4863ebf895828bfaa3993a6d9f6a"
+  },
+  "p3_implementation_commit": "6899ea556ada7641cc9dd62f47c0a7166f58fef5",
+  "reader": {
+    "encoder": "e5",
+    "scorer": "S2",
+    "unit": 64,
+    "m": 200,
+    "aggregator": "max",
+    "R1": "max",
+    "concepts": 7201
+  },
+  "reader_and_inputs_authority": "../p2/freeze.json and ../p2/LOCK.json",
+  "filters": {
+    "train_seen": false,
+    "dev_seen": false,
+    "deprecated": false
+  },
+  "primary": {
+    "k": 4,
+    "source_token_budget": 256,
+    "population": "E4",
+    "metric": "pooled_tail_micro_recall_at5",
+    "band_train_frequency": [
+      0,
+      50
+    ],
+    "joint_comparators": [
+      "lead",
+      "random_mean"
+    ],
+    "pass_rule": "Both paired two-sided 95% bootstrap intervals have lower bound > 0"
+  },
+  "budgets": [
+    {
+      "k": 2,
+      "source_tokens": 128
+    },
+    {
+      "k": 4,
+      "source_tokens": 256
+    },
+    {
+      "k": 8,
+      "source_tokens": 512
+    }
+  ],
+  "budget_scope": "Reranker stage; full-document embedding and full-vocabulary retrieval charged separately",
+  "eligibility": "n_windows >= 2*k and content_tokens >= max(2*k*64,1024)",
+  "test_population_counts": null,
+  "selectors": {
+    "centrality": {
+      "configuration": "mmr:1",
+      "retune": false
+    },
+    "mmr_diversity": {
+      "configuration": "mmr:0.8",
+      "retune": false,
+      "selection_note": "Best existing P3 grid setting among lambda < 1"
+    },
+    "cluster": {
+      "configuration": "cluster:centroid_euclidean",
+      "retune": false
+    },
+    "candidate_informed": {
+      "configuration": "candidate:10:uniform",
+      "retune": false
+    },
+    "lead": {
+      "configuration": "lead",
+      "retune": false
+    },
+    "random_mean": {
+      "seeds": [
+        20261117,
+        20261118,
+        20261119,
+        20261120,
+        20261121
+      ],
+      "retune": false
+    },
+    "k_center": {
+      "configuration": "centrality_initialized_cosine_farthest_first",
+      "retune": false
+    },
+    "largest_cluster": {
+      "configuration": "size_then_centroid_distance_with_spillover",
+      "retune": false
+    },
+    "rcd": {
+      "dev_grid": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "selected": null,
+      "adaptation": "Normalized relevance, facility coverage, logdet; shifted PSD kernel"
+    },
+    "graphcluster": {
+      "dev_grid": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95
+      ],
+      "selected": null,
+      "adaptation": "Fixed windows, cosine graph, component representative passes"
+    },
+    "pgr_sentence": {
+      "dev_grid": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "selected": null,
+      "dev_selection_view": "sentence_reader",
+      "original_sentence_selection": true,
+      "exact_published_pipeline_reproduction": false,
+      "pair_matched_companion_required": true,
+      "reader_adapter_and_ambiguity_resolution": "CONFIRMATORY_PLAN.md section 4"
+    }
+  },
+  "new_control_dev_choice": {
+    "population": "existing dev E4",
+    "k": 4,
+    "metric": "pooled_tail_micro_recall_at5",
+    "max_configurations_per_family": 6,
+    "tie_rule": "first listed grid entry",
+    "reuse_choice_at_all_budgets": true,
+    "failed_trials_count_toward_limit": true
+  },
+  "inference": {
+    "resampling_unit": "paired document",
+    "seed": 20261117,
+    "replicates": 20000,
+    "quantiles": "linear percentile",
+    "amendment": "Pre-test precision extension from 2000 dev replicates; P2/P3 unchanged",
+    "secondary_contrasts": [
+      "centrality-cluster",
+      "centrality-candidate_informed",
+      "centrality-mmr_diversity",
+      "centrality-k_center",
+      "centrality-rcd",
+      "centrality-graphcluster",
+      "centrality-largest_cluster",
+      "centrality-pgr_matched_payload",
+      "cluster-dev_selected_best_label_blind_control"
+    ],
+    "secondary_interval_confidence": 0.9944444444444445,
+    "secondary_formal_claim_gate": "primary joint claim passes",
+    "secondary_multiplicity": "Bonferroni within fixed nine-contrast family",
+    "other_budgets_and_subgroups": "descriptive"
+  },
+  "original_H3": {
+    "retained": true,
+    "pilot_status": "not supported at primary budget",
+    "best_label_blind_control": null,
+    "choose_control_on": "dev only, before test",
+    "control_tie_rule": "lexicographic system ID",
+    "require_same_direction_at_k2_or_k8": true,
+    "pgr_control_if_selected": "Matched payload companion; sentence-reader direction must agree"
+  },
+  "timing": {
+    "sample_split": "dev E4",
+    "max_documents": 64,
+    "sample_rule": "ascending SHA256(UTF8(20261117|document_id))",
+    "repeats": 3,
+    "warmup": 1,
+    "same_hardware_required": true
+  },
+  "claim_limits": {
+    "new_method_established": false,
+    "rare_specific_advantage_established": false,
+    "cross_reader_robustness_established": false,
+    "noninferiority_claim": false,
+    "gate5_status": "unresolved; later specified reader replication required for broader claims"
+  },
+  "access": {
+    "test_access_authorized": false,
+    "test_records_read": false,
+    "test_ids_enumerated": false,
+    "new_user_instruction_required_before_test": true
+  },
+  "readiness": {
+    "design_finalized": true,
+    "new_controls_implemented": false,
+    "new_control_dev_calibration_complete": false,
+    "execution_manifest_complete": false
+  },
+  "normative_detail": "CONFIRMATORY_PLAN.md; changes require an explicit versioned amendment"
+}
