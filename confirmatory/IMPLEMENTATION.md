@@ -1,0 +1,23 @@
+# P4 implementation details, fixed before new-control dev scoring
+
+The P4 design and P2/P3 source files remain unchanged. This implementation adds a development-only runner; there is no test-split argument or dataset test reader.
+
+The sentence resource uses spaCy 3.8.7 with en_core_web_sm 3.8.0, CPU tok2vec and parser. Its language-model file hashes, exact development text hashes, frozen TF-IDF vocabulary/IDF, universal native sentence capacity and input hashes are recorded in `inputs/confirmatory/manifest.json`. TF-IDF is fit on sentences from the existing 982 eligible dev documents, without labels. The tracked `input_lock.json` identifies this additional bundle. Only `dev.jsonl` is opened during preparation.
+
+All fixed-window algorithms and six-configuration grids follow P4. They reuse frozen P1 scores and candidates. The MMR, clustering and candidate-informed P3 settings are reused without tuning. PGR uses its prescribed PageRank-based MMR interpretation and scores original sentences with the frozen reranker, preserving complete concept text. It never truncates a native pair or removes a failed document.
+
+## Matched-payload adapter clarification
+
+This is an explicit pre-test implementation refinement to P4 section 4's companion adapter; it does not change sentence-level PGR, fixed-window controls, primary centrality, budgets or the tuning objective.
+
+A cut at the 64th WordPiece can lie inside a word. The literal substring may tokenize to a different number of source tokens when fed as a standalone unit. Therefore, requiring exactly `ceil(B_s/64)` units while simultaneously preserving literal text and exact actual token counts is not always possible. The centrality/PGR companion uses shared cut positions valid for both streams, at most 64 actual source tokens apart. It retreats from an invalid cut to the latest jointly valid word boundary. Both inputs have exactly B_s actual source tokens, the same per-unit token lengths and exactly the same number q of reranker pairs (200*q). q may exceed `ceil(B_s/64)`; every extra unit and every cut is recorded. No empty padding units are scored. Failures to meet equality stop the run.
+
+Centrality's companion takes a literal prefix from its ranked windows and restores source order. Only its last selected window is shortened. Prefix length is checked by re-tokenization rather than assumed from an original token offset. Clustering's companion follows source order within its frozen selected windows. The all-dev adapter audit found that the frozen clustering windows can supply fewer actual standalone source tokens than the nominal source-span budget. For the separate H3 clustering/PGR companion, use `min(B_s, actual tokens available in the selected cluster windows)` on both sides, shortening only the companion PGR stream. Record every reduction; never fill with non-cluster windows or drop the document. Its reference is `matched_pgr_cluster`, distinct from centrality's `matched_pgr`. Each pair is packed jointly and is exactly token- and pair-matched within that pair. All companion effects are secondary, distinct from unchanged primary four-window centrality. The matched-pair comparisons use these qualified inputs and never claim the primary system used a different budget.
+
+## Validation and resumption boundaries
+
+Every document checkpoint contains an integrity seal and identity fingerprint. Raw live sentence/companion scores are saved and hashed. A job cannot resume with different code, input bundle, package versions, purpose or device. A process lock prevents concurrent writers. Completed results are hash-verified on reuse. Failed numerical or budget checks raise errors; completed documents are never silently omitted. Smoke runs use two dev documents, exercise the complete score path, and do not evaluate gold or choose a winner. The smoke companion uses a fixed 0.4 PGR weight solely to test the adapter.
+
+The full dev run records all six trials per new tunable family, selects once at k=4 and reuses the choice at k=2 and k=8. Duplicate configurations count toward the allowance. A failed trial halts the fixed grid; it is not replaced with another setting. The H3 comparator is chosen on the same dev population with the P4 tie rule. A separate timing job uses the prescribed 64-document hash sample, three repeats, seeded method order and live inference. Cached CPU selector timings are not reported as end-to-end savings.
+
+Development intervals and rankings remain exploratory. Output `execution_manifest_DRAFT.json` is explicitly incomplete until result/timing review and a separate execution lock. Neither a successful smoke test nor dev completion authorizes test access.

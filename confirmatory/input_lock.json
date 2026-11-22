@@ -1,0 +1,8 @@
+{
+  "manifest_sha256_raw": "268850c0f25526b12a666e721a7adebe9b5d8a2e969f23160d97f728a573c85f",
+  "documents": 982,
+  "sentences": 40512,
+  "test_read": false,
+  "language_model": "en_core_web_sm-3.8.0",
+  "p4_lock_sha256_lf": "58eff219973a69c7895be7eedbd7483176720e632ba9e604cfd5a17f312ef423"
+}

@@ -6,6 +6,8 @@ The completed P1 results have a separate [P2 freeze record](p2/FREEZE.md), with 
 
 The completed P3 pilot has a [P4 decision record](p4/DECISION.md) and [finalized confirmatory design](p4/CONFIRMATORY_PLAN.md). Outcome A proceeds with centrality (`mmr:1`); clustering did not pass the primary pilot comparison. The P4 design lock retains all required controls and prohibits test access until development-only preparation, a separate execution lock, and user authorization are complete. Verify this record with `python p4/verify_lock.py`.
 
+The [development-only confirmatory run guide](CONFIRMATORY_RUN_GUIDE.md) covers the missing controls, additional sentence bundle, LONI setup, GPU smoke test, full dev calibration and separate live timing job. The [implementation note](confirmatory/IMPLEMENTATION.md) documents the exact-token companion adapter refinement. No test-data runner is included.
+
 The GPU scripts follow your supplied `run_frozen_replication_c4_a100.sh`: `gpu2`, `loni_driftaudit`, one A100, 13 CPUs, 96 GB, eight hours. Three array tasks run serially (`%1`), one per encoder. Each task evaluates S1 and S2; S2 is the same pinned BGE reranker with that encoder's candidates.
 
 ## Files to transfer
