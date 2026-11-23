@@ -1,0 +1,184 @@
+{
+  "record_id": "P4_execution_rev8_v3_2026-11-23",
+  "status": "LOCKED_EXECUTION_PACKAGE_PENDING_DEV_GPU_ACCEPTANCE",
+  "created_utc": "2026-11-23T21:42:38.084659+00:00",
+  "inherited_source_commit": "6b07da50bac41ab3fb4697e4e0755aca1127318a",
+  "authorization_to_finalize": "User requested finalizing and locking the P4 execution package, including dev limitations and LONI instructions; explicitly do not open test data.",
+  "test_access_authorized": false,
+  "test_read": false,
+  "test_ids_enumerated": false,
+  "execution_source_locked": true,
+  "dev_calibration_review_complete": true,
+  "dev_timing_review_complete": true,
+  "new_execution_live_gpu_smoke_complete": false,
+  "separate_authorization_record_required": true,
+  "prediction_seal_before_evaluation_required": true,
+  "governing_plan": {
+    "revision": "8 DRAFT v3",
+    "original_sha256_raw": "62a5a60eb1ba2f627a220481bfa52749530e4863ebf895828bfaa3993a6d9f6a",
+    "p4_lock_sha256_lf": "58eff219973a69c7895be7eedbd7483176720e632ba9e604cfd5a17f312ef423",
+    "p2_lock_sha256_lf": "1d700833aeb4aefe4b0cdf6ec573729846f3f9955fc74c98768513f121eed3ae"
+  },
+  "chosen": {
+    "rcd": "rcd:110",
+    "graphcluster": "graphcluster:0.9",
+    "pgr_sentence": "pgr:0.8"
+  },
+  "primary": "mmr:1/k4",
+  "original_H3_control": "rcd:110",
+  "vocabulary_size": 7201,
+  "reader": {
+    "encoder": "e5",
+    "scorer": "S2",
+    "unit": 64,
+    "R1": "max",
+    "m": 200,
+    "aggregation": "max"
+  },
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 20261117,
+    "unit": "paired document",
+    "quantiles": "linear percentile",
+    "primary_joint_rule": "both 95% lower bounds strictly positive",
+    "secondary_confidence": 0.9944444444444445
+  },
+  "dataset_archive_sha256_raw": "dc6830ce8ea49aea049989c4a8253b12d0fb3665fc336d830cb07b9bd28c0f92",
+  "dataset_hash_source": "Inherited P0 download_manifest.json; original archive not opened or rehashed during execution freeze",
+  "test_member": "test.jsonl",
+  "dataset_url": "https://archive.org/download/EURLEX57K/dataset.zip",
+  "runtime_packages": {
+    "torch": "2.9.1+cu126",
+    "en-core-web-sm": "3.8.0",
+    "numpy": "2.2.6",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.7.0",
+    "scikit-learn": "1.7.2",
+    "psutil": "7.1.3",
+    "sentencepiece": "0.2.1",
+    "scipy": "1.17.1",
+    "spacy": "3.8.7",
+    "thinc": "8.3.11",
+    "typer": "0.15.4",
+    "typer-slim": "0.15.4",
+    "click": "8.1.8",
+    "rich": "13.9.4",
+    "blis": "1.3.4",
+    "srsly": "2.5.6",
+    "preshed": "3.0.15",
+    "cymem": "2.0.16",
+    "murmurhash": "1.0.16",
+    "pydantic": "2.14.4",
+    "weasel": "0.4.3",
+    "confection": "0.1.5",
+    "spacy-legacy": "3.0.12",
+    "spacy-loggers": "1.0.5"
+  },
+  "python_minor_versions": [
+    "3.11",
+    "3.12"
+  ],
+  "gpu_name": "NVIDIA A100 80GB PCIe",
+  "batch_size": 32,
+  "precision": "float32; eager attention; TF32 disabled",
+  "model_files": {
+    "e5": {
+      "repo": "intfloat/e5-base-v2",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "sha256_raw": {
+        "config.json": "01cc39aa39538a8179aa131c8a16adc03b506c92009f091502e4eb0c702f5f78",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "model.safetensors": "d0d559c47d5f71b1d280b13b62a2657f3e3bc70c0786f9ab91a36545e6a8f693"
+      },
+      "weight_hash_source": "https://huggingface.co/api/models/intfloat/e5-base-v2/revision/f52bf8ec8c7124536f0efb74aca902b2995e5bcd?blobs=true",
+      "source_kind": "Official Hugging Face revision metadata, LFS SHA256, queried 2026-11-23"
+    },
+    "reranker": {
+      "repo": "BAAI/bge-reranker-base",
+      "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+      "sha256_raw": {
+        "config.json": "289adf7ada1eb6b4afa7589a48a032d45a076cf2e46dcdb3b4cabc33be14f708",
+        "tokenizer.json": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+        "special_tokens_map.json": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535",
+        "model.safetensors": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd"
+      },
+      "weight_hash_source": "https://huggingface.co/api/models/BAAI/bge-reranker-base/revision/2cfc18c9415c912f9d8155881c133215df768a70?blobs=true",
+      "source_kind": "Official Hugging Face revision metadata, LFS SHA256, queried 2026-11-23"
+    }
+  },
+  "assets_sha256_raw": {
+    "inputs/concepts_en.jsonl": "1e25ece9b0552b7d476723fcbb6375e916cab7c284fb64e1c94b638f13f93474",
+    "inputs/concept_reader_text_en.jsonl": "85e5027f91ea43b508f749c8cc00e34b2e67a4c51f29227eae3c2fa18bfabe48",
+    "inputs/dev_windows.jsonl.gz": "e5392c041259c1411532d7ec62de6e0c4705c6e14f25c7409cdf8c4d4a607d03",
+    "inputs/label_frequencies.csv": "5ed27e2f55519e649db3b219e9257ba08ba346cf8aef65546bc7ee98c0525105",
+    "inputs/source_tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "inputs/manifest.json": "1343f9089e8e1c8107d0d915bdaf9a9f3d89fe1aae264d03236b94f6f8d7fd60",
+    "inputs/confirmatory/manifest.json": "268850c0f25526b12a666e721a7adebe9b5d8a2e969f23160d97f728a573c85f",
+    "inputs/confirmatory/tfidf.json": "c3ba049803747d1fe60588bf26c99c5e0fe0a2864941dea02cabbe971f31f4ac",
+    "inputs/confirmatory/sentences.jsonl.gz": "16901f560b7bd6f373690fd8290e1b8973c456495cd60715e728d05b59eaa5c0",
+    "model_metadata/e5/README.md": "127d92b493963c5e7f74fcad5190546e19e404e5ff5b5c0c606dbcda57ca530e",
+    "model_metadata/e5/config.json": "01cc39aa39538a8179aa131c8a16adc03b506c92009f091502e4eb0c702f5f78",
+    "model_metadata/e5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "model_metadata/e5/tokenizer_config.json": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544",
+    "model_metadata/e5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "model_metadata/e5/sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+    "model_metadata/e5/1_Pooling/config.json": "f586ab6c734af7b8d14d898bfa7faa886f23b46f86dd1730514309893af13d75",
+    "model_metadata/reranker/README.md": "b4223c8c1e95538f8c79168afc501f8b2da06c63221f013b79b28af78b59366d",
+    "model_metadata/reranker/config.json": "289adf7ada1eb6b4afa7589a48a032d45a076cf2e46dcdb3b4cabc33be14f708",
+    "model_metadata/reranker/tokenizer.json": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e",
+    "model_metadata/reranker/tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+    "model_metadata/reranker/special_tokens_map.json": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535"
+  },
+  "dev_calibration_fingerprint": "541bdc251f8966e50f899f58862cd53c05a056485ccdb52b37805193b414f48f",
+  "dev_timing_fingerprint": "6a647b9ed9249083b3a3f9087e5deda8b991056483a12e5944f3fa38e6b71ded",
+  "gpu_smoke": {
+    "population": "first two sorted eligible dev IDs",
+    "gold_evaluated": false,
+    "exact_candidate_selection_prediction_match": true,
+    "max_raw_score_absolute_difference": 0.0001,
+    "change_after_test_access": "not permitted without a disclosed amendment"
+  },
+  "scoring_implementation": "Selected settings only; same inherited strict scoring and adapters; live batching checked on dev before access",
+  "source_publication_adaptations": "P4/confirmatory implementation declarations retained; RCD/GraphCluster/PGR are operational adaptations, not exact trained-system reproductions",
+  "diagnostics": {
+    "length_bins": [
+      1024,
+      2048,
+      4096
+    ],
+    "label_count_bins": [
+      0,
+      6,
+      11
+    ],
+    "scope": "descriptive; not hypothesis rescue"
+  },
+  "claim_limits": {
+    "new_method": false,
+    "centrality_best_selector": false,
+    "rare_specific_mechanism": false,
+    "cross_reader": false,
+    "noninferiority": false,
+    "zero_shot_supported": false,
+    "gate5": "unresolved"
+  },
+  "evidence_files_sha256_lf": {
+    "calibration_complete.json": "0257d2f87968b32b7adc5f1a36db53f6e7b95c30ff520b3c071b9fe670a3837f",
+    "dev_identity.json": "42fee8052d0251b18c9dddf42dc5d333e443e4aa5b38c8923bd25573e9f58456",
+    "dev_selection.json": "d2c5a4264333d1a3f52a86a573b4bc8a6fd924dbbded062271070021ee1f7abb",
+    "dev_trials.csv": "3ecd75276383d73602dced4808f746c5725ecc23ce1d5941be829a606ea77fc8",
+    "local_validation.json": "a6b1391a8210e1d0201ba512c7894c9ec16825a7f98ece675bbc5bf55dd30935",
+    "paired_tail_differences.csv": "a291bc4e53eb025ce346e1314d549cff48395683d60d36407933c1000af5bd35",
+    "platform_note.json": "16823e1cba111635d72a562b7624b31a6a9a01e41f98dd9dd00ba65484c7ce65",
+    "review_audit.json": "3247e66ab593608bcfa561cd76ec7e5d861806d0347d286160b83c5899c1ea75",
+    "scores.csv": "2112ac032c5e330c89b77b3749e2b1db451fd99ba8359a55c63c66aa6df81b97",
+    "timing_complete.json": "9d95ea840e454303fe10f3f699df58412c58baf133a2e210f25b77b45dcde49e",
+    "timing_identity.json": "bab8a2dd9a2c51ff41f709a71a3d0afba64c6d0f5f33dec87afae6d0736a6388",
+    "timing_summary.csv": "43603d82257ad44dd3e21d61c8fb07910a195295fb162ac6fcca994a40096c0c"
+  }
+}

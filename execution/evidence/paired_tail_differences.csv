@@ -1,0 +1,12 @@
+comparison,family,difference,ci_low,ci_high,confidence,valid_replicates,scope
+centrality-lead,primary,0.019572953736654804,0.0017480994615140957,0.03791479642585487,0.95,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-random_mean,primary,0.03078291814946619,0.016960760191619035,0.04465197635194323,0.95,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-cluster,secondary,0.017793594306049824,-0.006535947712418301,0.04252128942069685,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-candidate_informed,secondary,0.03914590747330961,0.015464321041754707,0.06366114442712444,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-mmr_diversity,secondary,0.0035587188612099642,-0.012561837443912916,0.019546969419305102,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-k_center,secondary,0.04181494661921708,0.01623311420422152,0.06660377954746544,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-rcd,secondary,-0.004448398576512456,-0.02375399879607137,0.014526864595105219,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-graphcluster,secondary,-0.0035587188612099642,-0.021093108880774827,0.014791027979181618,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-largest_cluster,secondary,0.0,-0.021878919139389146,0.0215156880996358,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+centrality-pgr_matched_payload,secondary,-0.005338078291814947,-0.029922171392046264,0.019355508358540743,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"
+cluster-rcd,secondary,-0.02224199288256228,-0.04586549754183539,0.0,0.9944444444444445,20000,"Exploratory dev after calibration, not a confirmatory test result"

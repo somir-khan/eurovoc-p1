@@ -1,0 +1,41 @@
+{
+  "fingerprint": "541bdc251f8966e50f899f58862cd53c05a056485ccdb52b37805193b414f48f",
+  "specification": {
+    "purpose": "dev_calibration",
+    "device": "cuda",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.7.2",
+      "tokenizers": "0.22.1",
+      "spacy": "3.8.7",
+      "thinc": "8.3.11",
+      "en-core-web-sm": "3.8.0",
+      "transformers": "4.57.6",
+      "torch": "2.9.1+cu126"
+    },
+    "code_sha256_lf": {
+      "confirmatory/__init__.py": "eaacb6a727ac74d26030e3195e581375bd909674ce0ac017dbd4eeeda220cb06",
+      "confirmatory/core.py": "5373b241ccc847c06c47546bc974593781ae05ccb6ee8fd6a1ac753b2765d992",
+      "confirmatory/io.py": "0aadf8a151490b0328205c5d30867aeaf8df42e663dfa6d82e05df6e4d3e40e1",
+      "confirmatory/packing.py": "7ff9e93b83fdf165646a27980f320eaa34670a187e1173cd0d888c4bb885313d",
+      "confirmatory/pipeline.py": "73737cae852da718451d90f1afc2b7254d4369142ee9d0a94fc1056521f39c66",
+      "confirmatory/reader.py": "635c33a8cdd9b45a09d13d2e6cd8170d60e759c51cb0fba93cce1f300f36c04f",
+      "confirmatory/report.py": "4402dbef09d13e9210313a23333971b2c0ac99baafd31965ae1f1cd7a93a737e",
+      "prepare_confirmatory.py": "e479830c0d93342e0d2156689993443fc5d5e1b5eca9c7ad27afab8b99f01e7e",
+      "audit_confirmatory_inputs.py": "37f7714e37e16e29faa34a0447a12e4f5f9cf2978c26db01869552caeb96422a",
+      "run_confirmatory.py": "ad9f770fe296149cae0db899e53633eb9c015107785a96a19c1c0abb87071f57",
+      "profile_confirmatory.py": "7f007f32c350564d512b20b7f013203918216617d16585cd8de3ec0b1de00e02",
+      "requirements_confirmatory.txt": "487b109320ad9d9a14a2ff575302908eb6ae875952e07c91167f9f58561e6441",
+      "setup_confirmatory_loni.sh": "56175e6118b9f46244833f698faf258eb3812b0493b51dd49f543888d3c23cfb",
+      "run_confirmatory_smoke_a100.sh": "85d58f9b5af461dccabd253d9ba3a036c1e61fd6baf3f142cf3e86d0d95871f7",
+      "run_confirmatory_a100.sh": "16f2bbee43a77e83e96bba98ea10973e2702313990923619cd34efa4c4ff10d5",
+      "run_confirmatory_timing_a100.sh": "7a2cf28293eb03b78d66ca3fd601f661aab78aa58ec9792c6d738b67273d54d7",
+      "confirmatory/IMPLEMENTATION.md": "189646f0badfb0f8bbeb37133263d98b098050fd8874d451b68e81a5450cba65",
+      "confirmatory/input_lock.json": "6d4c82c5f9b2ba3be5cef2cd01b24d537773369376dba17ac1cf171c180a75a8",
+      "tests/test_confirmatory.py": "e7a6c29bc994eee3c6bf21c7672a44c37271bad84fe8a266d39af04450844826"
+    },
+    "p4_lock_sha256_lf": "58eff219973a69c7895be7eedbd7483176720e632ba9e604cfd5a17f312ef423",
+    "prepared_manifest_sha256_raw": "268850c0f25526b12a666e721a7adebe9b5d8a2e969f23160d97f728a573c85f"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "same_source_code": true,
+  "same_prepared_manifest": true,
+  "interpretation": "Near-tie sensitivity is supported by two examples; server arithmetic has not been independently instrumented.",
+  "rcd001_first_step": {
+    "document": "31970D0304",
+    "gain_range": 1.6653345369377348e-16,
+    "gain_index0": 0.49999999999999983,
+    "gain_index1": 0.5,
+    "mathematical_gain": "All equal at 1/k for unit vectors; tiny finite-precision differences can choose a different first window."
+  },
+  "rcd010_second_step": {
+    "document": "31968R0986",
+    "first": 12,
+    "gain16": 0.009192981987711556,
+    "gain17": 0.009192981987711561,
+    "difference": -5.204170427930421e-18,
+    "kernel_column_max_difference": 0.029745032345114497
+  },
+  "different_selection_cases": 811,
+  "different_prediction_cases": 649,
+  "cases_by_configuration": {
+    "rcd:010/k2": 5,
+    "rcd:010/k4": 63,
+    "rcd:010/k8": 196,
+    "rcd:001/k2": 184,
+    "rcd:001/k4": 184,
+    "rcd:001/k8": 179
+  },
+  "selected_rcd110_cases_differ": 0
+}

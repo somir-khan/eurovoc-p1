@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "development_documents": 982,
+  "source_preprocessing_documents": 982,
+  "fixed_prediction_and_selection_checks": 42226,
+  "chosen_pgr_selection_checks": 2946,
+  "paired_intervals_reproduced": 11,
+  "full_prediction_path_replay_documents": 2,
+  "full_prediction_path_checks": 118,
+  "live_segmentation_documents": 2,
+  "new_live_gpu_run_performed": false,
+  "test_read": false,
+  "automated_tests_passed": 49,
+  "new_execution_tests": 11,
+  "reporting_integration": {
+    "status": "PASS",
+    "dev_documents": 2,
+    "bootstrap_replicates_in_integration_check": 100,
+    "score_rows_independently_checked": 462,
+    "proxy_report_exercised": true,
+    "test_read": false
+  },
+  "bash_syntax": "PASS",
+  "python_compile": "PASS",
+  "qualification": "Complete new live GPU path remains a dev-only server acceptance check; no official test access"
+}
